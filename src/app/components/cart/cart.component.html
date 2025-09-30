@@ -1,0 +1,59 @@
+<section>
+  <h2>Shopping cart</h2>
+
+  <div *ngIf="items.length === 0" class="alert alert-info">
+    Your cart is empty. <a routerLink="/">Continue shopping</a>
+  </div>
+
+  <div *ngIf="items.length">
+    <div class="table-responsive mb-3">
+      <table class="table align-middle">
+        <thead>
+        <tr>
+          <th>Product</th>
+          <th class="text-center">Qty</th>
+          <th class="text-end">Price</th>
+          <th class="text-end">Subtotal</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let it of items">
+          <td>
+            <div class="d-flex align-items-center gap-3">
+              <img [src]="it.product.image" alt=""
+                   style="width:64px;height:64px;object-fit:cover;border-radius:6px">
+              <div>
+                <div class="fw-bold">{{ it.product.name }}</div>
+                <div class="text-muted small">{{ it.product.description | slice:0:60 }}...</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-center">
+            <input type="number"
+                   class="form-control form-control-sm w-auto mx-auto"
+                   [(ngModel)]="it.qty"
+                   (ngModelChange)="update(it, $event)"
+                   min="1">
+          </td>
+          <td class="text-end">{{ it.product.price | currency }}</td>
+          <td class="text-end">{{ (it.product.price * it.qty) | currency }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-danger" (click)="remove(it.product.id)">Remove</button>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <a routerLink="/" class="btn btn-outline-secondary">Continue shopping</a>
+      </div>
+      <div class="text-end">
+        <div class="mb-2">Total: <strong>{{ total | currency }}</strong></div>
+        <a routerLink="/checkout" class="btn btn-primary">Proceed to checkout</a>
+      </div>
+    </div>
+  </div>
+</section>

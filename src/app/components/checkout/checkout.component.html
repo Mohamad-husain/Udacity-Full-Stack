@@ -1,0 +1,37 @@
+<section class="col-lg-8 mx-auto">
+  <h2>Checkout</h2>
+
+  <form #f="ngForm" (ngSubmit)="submit(f)" novalidate>
+    <div class="mb-3">
+      <label class="form-label">Full name</label>
+      <input name="name" ngModel required minlength="3" class="form-control"
+             [class.is-invalid]="f.submitted && f.form.controls['name'].invalid">
+      <div class="invalid-feedback">Please enter your full name (min 3 chars).</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input name="email" ngModel required email class="form-control"
+             [class.is-invalid]="f.submitted && f.form.controls['email'].invalid">
+      <div class="invalid-feedback">Please provide a valid email.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Address</label>
+      <input name="address" ngModel required class="form-control"
+             [class.is-invalid]="f.submitted && f.form.controls['address'].invalid">
+      <div class="invalid-feedback">Please enter your address.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Card number</label>
+      <input name="card" ngModel required minlength="12" class="form-control"
+             [class.is-invalid]="f.submitted && f.form.controls['card'].invalid">
+      <div class="invalid-feedback">Enter a valid card number (min 12 digits).</div>
+    </div>
+
+    <button class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Placing order...' : 'Place order' }}
+    </button>
+  </form>
+</section>
