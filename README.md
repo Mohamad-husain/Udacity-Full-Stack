@@ -1,59 +1,39 @@
-# Mystore
+# MyStore - Angular Ecommerce Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+MyStore is a full-featured single-page ecommerce application built with Angular. It allows users to browse products, view product details, add items to cart, and complete the checkout process.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Product Catalog**: Browse available products with images, prices, and descriptions
+- **Product Details**: View detailed information about each product
+- **Shopping Cart**: Add/remove products and manage quantities
+- **Checkout Process**: Secure checkout form with validation
+- **Order Confirmation**: Success page after order placement
+- **Responsive Design**: Works on all device sizes
 
+## Installation & Launch
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Launch the application:
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+3. Open your browser and navigate to:
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Technologies Used
+- Angular 17+
+- TypeScript
+- RxJS
+- Bootstrap for styling
+- ngx-toastr for notifications
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Notes
+- Cart component has been fixed and improved to handle quantity updates, removal of items, and total calculation properly.

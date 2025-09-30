@@ -1,21 +1,14 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
   <div class="container">
-    <a class="navbar-brand" routerLink="/">MyStore</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <a class="navbar-brand fw-bold" routerLink="/">MyStore</a>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item me-3">
-          <a class="nav-link" routerLink="/">Products</a>
-        </li>
-        <li class="nav-item me-3">
-          <a class="nav-link" routerLink="/cart">
-            Cart <span class="badge bg-primary ms-2">{{ totalItems }}</span>
-          </a>
-        </li>
-      </ul>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+        <i class="bi bi-cart3"></i> Cart
+        <span class="badge bg-light text-dark ms-1" *ngIf="cartCount > 0">
+          {{ cartCount }}
+        </span>
+      </a>
     </div>
   </div>
 </nav>

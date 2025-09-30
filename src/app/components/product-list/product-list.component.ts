@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ProductItemComponent } from '../product-item/product-item.component';
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../models/product.model';
-import { ProductItemComponent } from '../product-item/product-item.component';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-product-list',
@@ -14,14 +15,28 @@ import { ProductItemComponent } from '../product-item/product-item.component';
 export class ProductListComponent implements OnInit {
   products: Product[] = [];
   loading = true;
-  error = '';
+  error: string | null = null;
 
-  constructor(private ps: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    private cartService: CartService
+  ) {}
 
-  ngOnInit(): void {
-    this.ps.getAll().subscribe({
-      next: data => { this.products = data; this.loading = false; },
-      error: err => { this.error = 'Failed to load products.'; this.loading = false; }
+  ngOnInit() {
+    this.productService.getAll().subscribe({
+      next: (products) => {
+        this.products = products;
+        this.loading = false;
+      },
+      error: (error) => {
+        this.error = 'Failed to load products';
+        this.loading = false;
+        console.error('Error loading products:', error);
+      }
     });
+  }
+
+  onProductAdded() {
+    console.log('Product added to cart from list');
   }
 }

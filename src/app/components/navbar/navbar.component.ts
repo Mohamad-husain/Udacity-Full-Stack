@@ -1,27 +1,23 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import {RouterLink, RouterLinkActive} from '@angular/router';
 import { CartService } from '../../services/cart.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnDestroy {
-  totalItems = 0;
-  private sub: Subscription;
+export class NavbarComponent implements OnInit {
+  cartCount = 0;
 
-  constructor(private cart: CartService) {
-    this.sub = this.cart.items$.subscribe(() => {
-      this.totalItems = this.cart.totalItems();
+  constructor(private cartService: CartService) {}
+
+  ngOnInit() {
+    this.cartService.items$.subscribe(items => {
+      this.cartCount = items.reduce((total, item) => total + item.qty, 0);
     });
-  }
-
-  ngOnDestroy() {
-    this.sub?.unsubscribe();
   }
 }

@@ -7,7 +7,7 @@ export interface CartItem {
   qty: number;
 }
 
-const STORAGE_KEY = 'mystore_cart_v1';
+const STORAGE_KEY = 'mystore_cart';
 
 @Injectable({
   providedIn: 'root'
@@ -16,41 +16,44 @@ export class CartService {
   private itemsSubject = new BehaviorSubject<CartItem[]>(this.loadFromStorage());
   items$ = this.itemsSubject.asObservable();
 
-  get items(): CartItem[] { return this.itemsSubject.getValue(); }
-
-  private persist(items: CartItem[]) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch (e) {  }
-  }
-
   private loadFromStorage(): CartItem[] {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : [];
-    } catch { return []; }
+    } catch {
+      return [];
+    }
   }
 
-  addToCart(product: Product, qty = 1) {
-    const items = [...this.items];
-    const idx = items.findIndex(i => i.product.id === product.id);
-    if (idx > -1) {
-      items[idx].qty += qty;
+  private persist(items: CartItem[]) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  addToCart(product: Product, qty: number = 1) {
+    const items = [...this.itemsSubject.value];
+    const existingItem = items.find(item => item.product.id === product.id);
+
+    if (existingItem) {
+      existingItem.qty += qty;
     } else {
       items.push({ product, qty });
     }
+
     this.itemsSubject.next(items);
     this.persist(items);
   }
 
   updateQty(productId: number, qty: number) {
-    const items = this.items.map(i => i.product.id === productId ? { ...i, qty } : i).filter(i => i.qty > 0);
+    const items = this.itemsSubject.value.map(item =>
+      item.product.id === productId ? { ...item, qty } : item
+    ).filter(item => item.qty > 0);
+
     this.itemsSubject.next(items);
     this.persist(items);
   }
 
   remove(productId: number) {
-    const items = this.items.filter(i => i.product.id !== productId);
+    const items = this.itemsSubject.value.filter(item => item.product.id !== productId);
     this.itemsSubject.next(items);
     this.persist(items);
   }
@@ -60,11 +63,19 @@ export class CartService {
     localStorage.removeItem(STORAGE_KEY);
   }
 
-  total(): number {
-    return this.items.reduce((s, i) => s + i.product.price * i.qty, 0);
+  getTotal(): number {
+    return this.itemsSubject.value.reduce(
+      (total, item) => total + (item.product.price * item.qty), 0
+    );
   }
 
-  totalItems(): number {
-    return this.items.reduce((s, i) => s + i.qty, 0);
+  getTotalItems(): number {
+    return this.itemsSubject.value.reduce(
+      (total, item) => total + item.qty, 0
+    );
+  }
+
+  getItems(): CartItem[] {
+    return this.itemsSubject.value;
   }
 }

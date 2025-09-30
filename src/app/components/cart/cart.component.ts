@@ -1,33 +1,53 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartService, CartItem } from '../../services/cart.service';
-import { RouterModule } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './cart.component.html',
   styleUrls: ['./cart.component.css']
 })
-export class CartComponent {
+export class CartComponent implements OnInit {
   items: CartItem[] = [];
   total = 0;
 
-  constructor(private cart: CartService) {
-    this.cart.items$.subscribe(items => {
+  constructor(
+    private cartService: CartService,
+    private toastr: ToastrService
+  ) {}
+
+  ngOnInit() {
+    this.cartService.items$.subscribe(items => {
       this.items = items;
-      this.total = this.cart.total();
+      this.calculateTotal();
     });
   }
 
-  update(item: CartItem, value: any) {
-    const qty = Math.max(1, parseInt(value, 10) || 1);
-    this.cart.updateQty(item.product.id, qty);
+  calculateTotal() {
+    this.total = this.items.reduce((sum, item) =>
+      sum + (item.product.price * item.qty), 0
+    );
   }
 
-  remove(id: number) {
-    this.cart.remove(id);
+  updateQty(item: CartItem, newQty: number) {
+    if (newQty < 1) {
+      this.removeItem(item.product.id);
+      return;
+    }
+    this.cartService.updateQty(item.product.id, newQty);
+    this.calculateTotal();
+  }
+
+  removeItem(productId: number) {
+    this.cartService.remove(productId);
+    this.toastr.info('ℹ️ Product removed from cart!', 'Cart Updated');
+  }
+
+  getSubtotal(item: CartItem): number {
+    return item.product.price * item.qty;
   }
 }
